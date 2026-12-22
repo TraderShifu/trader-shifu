@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Торгуете годами, а результата нет? · Денис Кальсин</title>
+  <meta name="description" content="Для тех, кто торгует фьючерсы на криптовалюту, прошел курсы и все равно теряет. Без новой стратегии и индикаторов: чему не учат на курсах, где на самом деле уходят деньги и как найти свою ошибку в последних 10 сделках.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Торгуете годами, а результата нет? Проверьте 10 последних сделок">
+  <meta property="og:description" content="Для тех, кто торгует фьючерсы на криптовалюту, прошел курсы и все равно теряет. Без новой стратегии и индикаторов: чему не учат на курсах, где на самом деле уходят деньги и как найти свою ошибку в последних 10 сделках.">
+  <meta property="og:image" content="img/diary-good-day.png">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📓</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&display=swap" rel="stylesheet">
+  <style>
+    /* ===== ПАЛИТРА: светлая тема. Бренд эксперта: черный; акцент синий (решение Дениса 21.12.2026) ===== */
+    :root{
+      --bg:#F6F6F7;
+      --surface:#FFFFFF;
+      --surface2:#EFEFF1;
+      --border:#E1E1E5;
+      --text:#141416;
+      --muted:#5D5D66;
+      --accent:#1D56B8;
+      --accent-ink:#FFFFFF;
+      --accent-soft:rgba(29,86,184,.08);
+      --good:#2E7D5B;
+      --bad:#1D56B8;
+      --shadow:0 18px 50px rgba(20,20,22,.07);
+    }
+    /* ===== ПАЛИТРА: темная тема ===== */
+    html[data-theme="dark"]{
+      --bg:#0D0D0F;--surface:#16161A;--surface2:#1E1E23;--border:#2B2B32;
+      --text:#ECECEF;--muted:#9C9CA6;--accent:#74A9FF;--accent-ink:#0D0D0F;
+      --accent-soft:rgba(116,169,255,.13);--good:#5BC49A;--bad:#74A9FF;
+      --shadow:0 18px 50px rgba(0,0,0,.35);
+    }
+
+    /* ===== База ===== */
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:84px}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:'Montserrat',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:16px;line-height:1.72;-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
+    a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+    strong{font-weight:800}
+    em{font-style:italic;font-weight:500}
+    img{max-width:100%;display:block}
+    .progress{position:fixed;left:0;top:0;height:3px;width:0;background:var(--accent);z-index:100}
+
+    header.site{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--border);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px)}
+    .head{max-width:960px;height:64px;margin:auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .logo{font-size:15px;font-weight:900;letter-spacing:-.4px;white-space:nowrap;text-decoration:none;color:var(--text)}
+    .logo span{color:var(--accent)}
+    .actions{display:flex;gap:8px}
+    .btn{height:38px;border:1px solid var(--border);border-radius:999px;background:var(--surface2);color:var(--text);font:700 12px 'Montserrat',sans-serif;padding:0 14px;cursor:pointer}
+    .btn:hover{border-color:var(--accent)}
+
+    main{max-width:960px;margin:0 auto;padding:0 24px 80px}
+    article{max-width:780px;margin:0 auto}
+
+    .hero{padding:60px 0 36px;border-bottom:1px solid var(--border);max-width:860px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:6px 12px;font-size:11px;letter-spacing:1.1px;text-transform:uppercase;font-weight:800}
+    h1{font-size:clamp(32px,5.6vw,56px);letter-spacing:-2px;line-height:1.06;margin:18px 0 18px;font-weight:900}
+    .lead{font-size:clamp(17px,2.2vw,21px);line-height:1.55;color:var(--muted);font-style:italic;font-weight:500;margin:0}
+    .author-chip{display:flex;align-items:center;gap:12px;margin-top:26px}
+    .author-chip .ava{width:44px;height:44px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:900;overflow:hidden}
+    .author-chip .ava img{width:100%;height:100%;object-fit:cover}
+    .author-chip b{display:block;font-size:14px}.author-chip span{font-size:12.5px;color:var(--muted)}
+
+    .intro{margin:34px 0 0}
+    .intro p{font-size:18px;line-height:1.65}
+    .early{margin:24px 0 0;padding:20px 22px;border-radius:16px;background:var(--accent-soft);border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .early p{margin:0;font-size:15.5px;line-height:1.55}
+    .early .button{flex:none;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:14.5px;text-decoration:none;padding:13px 22px;border-radius:999px}
+    .promise{display:grid;grid-template-columns:1.3fr .9fr;gap:14px;margin:26px 0 0}
+    .card{padding:22px 24px;border:1px solid var(--border);border-radius:20px;background:var(--surface);box-shadow:var(--shadow)}
+    .card.accent{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+    .card .label{font-size:10.5px;text-transform:uppercase;letter-spacing:1.1px;font-weight:900;opacity:.75;margin-bottom:10px}
+    .card ul{margin:0;padding-left:18px}.card li{margin:6px 0;font-weight:600;font-size:15px}
+    .card p{margin:0;font-weight:600;font-size:15px;line-height:1.55}
+
+    .toc{margin:34px 0 52px;padding:20px 22px;border:1px solid var(--border);border-radius:18px;background:var(--surface)}
+    .toc h2{margin:0 0 12px;font-size:17px;letter-spacing:-.3px}
+    .toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}
+    .toc a{font-size:13.5px;color:var(--muted);text-decoration:none;font-weight:600}.toc a:hover{color:var(--accent)}
+
+    section{margin:0 0 64px}
+    .kicker{color:var(--accent);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.3px;margin-bottom:8px}
+    h2{font-size:clamp(26px,4vw,38px);line-height:1.15;letter-spacing:-1.2px;margin:0 0 22px;font-weight:900}
+    h3{font-size:21px;line-height:1.3;letter-spacing:-.4px;margin:32px 0 12px;font-weight:800}
+    p{margin:0 0 16px}
+    .big{font-size:20px;line-height:1.58;font-weight:600}
+    ul,ol{padding-left:22px;margin:12px 0 20px}li{margin:7px 0;padding-left:3px}
+
+    .callout{margin:24px 0;padding:20px 22px;border-radius:16px;background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent)}
+    .callout .cap{font-size:10.5px;font-weight:900;color:var(--accent);letter-spacing:1.1px;text-transform:uppercase;margin-bottom:6px}
+    .callout p:last-child{margin-bottom:0}
+
+    blockquote{margin:28px 0;padding:24px 26px;border-radius:20px;background:var(--accent);color:var(--accent-ink);font-size:clamp(19px,2.6vw,24px);line-height:1.42;font-weight:800;letter-spacing:-.3px}
+    blockquote p{margin:0}
+
+    .chain{display:grid;gap:0;margin:24px 0}
+    .link{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+    .link .n{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-weight:900}
+    .link b{display:block;margin-bottom:2px}.link span{color:var(--muted);font-size:14.5px}
+    .down{justify-self:center;width:2px;height:22px;background:var(--accent);opacity:.45}
+    .link.final{border-color:var(--accent);background:var(--accent-soft)}
+
+    .steps{display:grid;gap:14px;margin:24px 0}
+    .step{border:1px solid var(--border);border-radius:18px;background:var(--surface);overflow:hidden;box-shadow:var(--shadow)}
+    .step-body{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:18px 20px}
+    .step .n{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:900}
+    .step h3{margin:4px 0 8px;font-size:18px}
+    .step p,.step li{font-size:15px}.step p:last-child{margin-bottom:0}
+    .step ol{margin:8px 0 0}
+
+    figure.shot{margin:22px 0;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--surface)}
+    figure.shot img{width:100%;height:auto;cursor:zoom-in;background:#fff}
+    figure.shot figcaption{padding:10px 14px;font-size:13px;color:var(--muted);border-top:1px solid var(--border)}
+    .gallery{display:grid;grid-template-columns:1fr;gap:12px;margin:22px 0}
+    .gallery figure.shot{margin:0}
+
+    .video{margin:22px 0;border-radius:16px;overflow:hidden;border:1px solid var(--border);background:#000;aspect-ratio:16/9}
+    .video iframe,.video video{width:100%;height:100%;border:0;display:block}
+
+    .ph{display:grid;place-items:center;align-content:center;text-align:center;gap:6px;padding:28px 18px;min-height:180px;background:repeating-linear-gradient(135deg,var(--surface2) 0 12px,var(--surface) 12px 24px);color:var(--muted);font-size:13.5px;font-weight:600}
+    .ph b{color:var(--text);font-size:14px}
+    .video .ph{height:100%;min-height:0}
+
+    .story{margin:22px 0;padding:22px 24px;border-radius:18px;border:1px solid var(--border);background:var(--surface)}
+    .story h3{margin:0 0 12px}
+    .story p{font-size:15px}.story p:last-child{margin-bottom:0}
+
+    .author{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:start;padding:22px;border-radius:20px;border:1px solid var(--border);background:var(--surface);margin:20px 0 0}
+    .author .photo{width:120px;height:120px;border-radius:50%;background:var(--accent-soft);overflow:hidden;display:grid;place-items:center;color:var(--accent);font-weight:900;font-size:34px}
+    .author .photo img{width:100%;height:100%;object-fit:cover}
+    .author ul{margin:8px 0 0}
+    .author-more{margin-top:18px}
+
+    .cta{margin:24px 0 0;padding:30px 28px;border-radius:24px;background:var(--accent);color:var(--accent-ink)}
+    .cta h2{color:var(--accent-ink);margin-bottom:14px}
+    .cta p{font-size:16px}
+    .cta .button{display:inline-block;background:var(--accent-ink);color:var(--accent);font-weight:900;font-size:15px;text-decoration:none;padding:15px 26px;border-radius:999px;margin:6px 0 18px}
+    .cta .note{font-size:14.5px;opacity:.9;margin:0}
+    .alt-step{margin-top:18px;padding:24px 26px;border-radius:20px;border:1px solid var(--border);background:var(--surface)}
+    .alt-step .cap{font-size:10.5px;font-weight:900;color:var(--accent);letter-spacing:1.1px;text-transform:uppercase;margin-bottom:8px}
+    .alt-step .button2{display:inline-block;border:2px solid var(--accent);color:var(--accent);font-weight:800;font-size:14.5px;text-decoration:none;padding:11px 22px;border-radius:999px}
+    .alt-step p:last-child{margin-bottom:0}
+
+    footer{max-width:780px;margin:0 auto;padding-top:28px;border-top:1px solid var(--border);font-size:12.5px;color:var(--muted)}
+
+    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;place-items:center;z-index:200;padding:20px;cursor:zoom-out}
+    .lightbox.open{display:grid}.lightbox img{max-height:92vh;border-radius:10px}
+
+    @media(max-width:720px){
+      .head,main{padding-left:16px;padding-right:16px}
+      .hero{padding-top:40px}h1{letter-spacing:-1.2px}
+      .promise,.toc-grid{grid-template-columns:1fr}
+      .early{flex-direction:column;align-items:flex-start;gap:14px}
+      .author{grid-template-columns:1fr}.author .photo{width:96px;height:96px}
+      .top-text{display:none}section{margin-bottom:52px}.big{font-size:18px}
+      .cta{padding:24px 20px}
+    }
+  </style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="site">
+  <div class="head">
+    <a class="logo" href="#top">Денис Кальсин | <span>Трейдинг</span></a>
+    <div class="actions">
+      <button class="btn top-text" onclick="document.querySelector('.toc').scrollIntoView()">Содержание</button>
+      <button class="btn" id="themeBtn" aria-label="Сменить тему">☾</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <span class="eyebrow">Бесплатный разбор · криптофьючерсы</span>
+    <h1>Торгуете годами, а результата нет? Проверьте 10 последних сделок</h1>
+    <p class="lead">Для тех, кто торгует фьючерсы на криптовалюту, прошел курсы и все равно теряет. Без новой стратегии и индикаторов: чему не учат на курсах, где на самом деле уходят деньги и как найти свою ошибку в последних 10 сделках.</p>
+    <div class="author-chip"><div class="ava"><img src="img/author.webp" alt="Денис Кальсин"></div><div><b>Денис Кальсин</b><span>скальпер, профессионально торгую с 2020 года, наставник трейдеров</span></div></div>
+  </section>
+
+  <article>
+    <div class="intro">
+      <p>Смотрите, для кого это. Вы торгуете фьючерсы полгода, год, а может и несколько лет. Курс прошли, может и не один, роликов пересмотрели вагон. Что такое стоп, риск и сетап, вам объяснять не надо. А депозит как таял, так и тает.</p>
+      <p>И что человек обычно делает? Решает, что чего-то он еще не знает, и идет за следующим курсом. Я сам два депозита слил, потом обучил около ста трейдеров, и как я это вижу: знаний там чаще всего уже хватает. Деньги теряются в другом месте. В каком, сейчас и разберем.</p>
+    </div>
+
+    <div class="early">
+      <p>Читать все до конца не обязательно. Если вы для себя уже решили, что хотите в команду, сразу заполняйте анкету, это 3–5 минут. Условия придут после нее.</p>
+      <a class="button" href="#">👉 Заполнить анкету</a>
+    </div>
+
+    <div class="promise">
+      <div class="card accent"><div class="label">Что вы узнаете</div>
+        <ul>
+          <li>что вам, скорее всего, не рассказали на курсах;</li>
+          <li>куда на самом деле уходят деньги и почему новая стратегия тут не поможет;</li>
+          <li>как найти свою главную ошибку в последних 10 сделках;</li>
+          <li>что с ней потом делать, чтобы не наступать на нее каждую неделю.</li>
+        </ul>
+      </div>
+      <div class="card"><div class="label">Подготовьтесь</div><p>Проверку <strong>«10 сделок, 3 честных вопроса»</strong> вы сделаете прямо по ходу, поэтому откройте историю сделок на бирже.</p></div>
+    </div>
+
+    <!-- ВИДЕО: когда будет ссылка, заменить .ph на iframe -->
+    <div class="video"><div class="ph"><b>🎬 Место для видео</b>Видеоразбор этой статьи: вставьте ссылку на YouTube, Rutube или VK Видео</div></div>
+
+    <nav class="toc">
+      <h2>Содержание</h2>
+      <div class="toc-grid">
+        <a href="#me">1. Кто я</a>
+        <a href="#untaught">2. Чему вас не научили</a>
+        <a href="#chain">3. Где на самом деле теряются деньги</a>
+        <a href="#check">4. Проверка «10 сделок, 3 честных вопроса»</a>
+        <a href="#fix">5. Что делать с тем, что нашли</a>
+        <a href="#alone">6. Почему одному тяжело</a>
+        <a href="#stories">7. Как это выглядит на практике</a>
+        <a href="#next">8. Если хотите разбираться не в одиночку</a>
+      </div>
+    </nav>
+
+    <section id="me">
+      <div class="kicker">🥊 Кто я</div>
+      <div class="author">
+        <div class="photo"><img src="img/author.webp" alt="Денис Кальсин"></div>
+        <div>
+          <p><strong>Меня зовут Денис Кальсин, я скальпер, торгую фьючерсы на криптовалюту.</strong></p>
+          <ul>
+            <li>первый счет открыл в 2014 году и два депозита слил, в плюс вышел в 2018-м, профессионально торгую с 2020-го, начинал в дилинговом зале;</li>
+            <li>в проп-компании был ведущим трейдером-наставником, обучил около 100 трейдеров и провел около 1 250 собеседований с кандидатами;</li>
+            <li>до трейдинга больше 10 лет тренировал боксеров.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="author-more">
+        <p>Сигналов и секретных индикаторов у меня нет. И сколько вы заработаете, я вам не скажу, потому что сам этого не знаю. Мой собственный путь был долгим, и весь результат в нем написан болью.</p>
+      </div>
+    </section>
+
+    <section id="untaught">
+      <div class="kicker">Чего нет на курсах</div>
+      <h2>🎭 Чему вас не научили</h2>
+      <p class="big">Я разобрал десятки стратегий: уровни и сетапы есть везде, а процесса разбора своих сделок нет почти нигде.</p>
+
+      <h3>1. Куда нажать, показали. А дальше что?</h3>
+      <p>Ну вот вы зашли. Уровень есть, пробой есть, все как учили. А цена идет против вас. Что делаете? Стоите, потому что вдруг вернется? Докидываете, чтобы усреднить? Вот тут большинство и сыпется, потому что про сопровождение сделки на курсе было два слова в конце.</p>
+      <p>С серией стопов то же самое. Я своим ребятам говорю: голова в плюсе думает, голова в минусе отыгрывается. Получили три стопа подряд, и дальше вы уже не торгуете, вы отбиваете. Что в этот момент делать, вам кто-нибудь объяснял?</p>
+
+      <h3>2. Плечо и комиссия: давайте посчитаем</h3>
+      <p>Про плечо обычно говорят «ну вы там аккуратнее». А аккуратнее это сколько?</p>
+      <p>Берем двадцатое. Цена сходила против вас примерно на 5%, и маржи в этой позиции больше нет. А 5% для многих монет это обычный день.</p>
+      <p>Теперь комиссия. Допустим, вход и выход по рынку стоят вместе 0,1% от позиции. Вроде копейки, да? Но на двадцатом плече это уже 2% вашей маржи за одну сделку. Сделали десять, и 20% маржи отдали бирже, даже если ни разу не ошиблись.</p>
+      <div class="callout"><div class="cap">Посчитаем на 20-м плече</div><p>Цена против вас на 5% → маржи нет.<br>Комиссия 0,1% от позиции → 2% маржи за сделку.<br>10 сделок за день → 20% маржи на комиссию.</p></div>
+      <p>А теперь вспомните вечер, когда вы полезли отбивать минус. Сколько сделок вы там накликали?</p>
+      <p>Своим ученикам я на старте даю плечо от 0,5 до 1. Если ты не можешь пожать лежа 50 кг, зачем вешать на штангу 150?</p>
+
+      <h3>3. Скриншот с плюсом ничего не доказывает</h3>
+      <p>+300%, +500%, +800%, видели такое, да? Только вам не показали, сколько минусов было до этого и чем человек рисковал. Бывают очень талантливые ребята, могут из 50$ сделать 2000$ за день. А тормозов нет. Чем это обычно заканчивается, вы, думаю, знаете.</p>
+      <p>Так что смотрите всю историю целиком, вместе с минусами.</p>
+      <p>И еще момент, про каналы с реферальной ссылкой. Сама по себе ссылка это не обман. Но канал получает процент с вашей комиссии, то есть чем больше вы кликаете, тем ему лучше. А вам обычно лучше кликать поменьше.</p>
+
+      <h3>4. Про срок вам не сказали</h3>
+      <p>Мастером спорта за месяц не становятся, я за все годы тренерской работы таких уникумов не встречал. А в рынок почему-то приходят за иксами на этой неделе.</p>
+      <p>По моему опыту, первые ощутимые результаты приходят в среднем через полгода, стабильность позже, и далеко не у всех. Кто обещал вам плюс за две недели, тот вас обманул.</p>
+
+      <h3>А роботы и нейросети?</h3>
+      <p>Алгосы сейчас везде, ликвидность размазана по куче монет. Торговать стало тяжелее, спорить не буду. Но сливали и до них. В Индии, например, по данным регулятора, в убытке около 90% частных трейдеров фьючерсами и опционами, и такой эта цифра была еще до бума нейросетей. Деньги обычно уходят на комиссии, на лишние сделки и на одни и те же ошибки.</p>
+      <div class="callout"><div class="cap">Винить себя не за что</div><p>Так что винить себя не за что. Половину вам рассказали, а про вторую промолчали.</p></div>
+    </section>
+
+    <section id="chain">
+      <div class="kicker">Как на самом деле</div>
+      <h2>🔍 Где на самом деле теряются деньги</h2>
+      <p class="big"><strong>Как я это вижу, деньги теряются там, где закрытые сделки никто не разбирает.</strong> Ни вы сами, ни кто-то рядом с вами.</p>
+      <p>По шагам это выглядит так 👇</p>
+      <div class="chain">
+        <div class="link"><div class="n">1</div><div><b>Сделка закрылась, и осталась одна цифра.</b><span>+20$ или -30$. А почему зашли, где по плану был стоп, почему вышли? Нигде не записано.</span></div></div>
+        <div class="down"></div>
+        <div class="link"><div class="n">2</div><div><b>Через пару дней вы уже не вспомните, что там было.</b><span>Сделок десятки, все слиплось в одну кашу.</span></div></div>
+        <div class="down"></div>
+        <div class="link"><div class="n">3</div><div><b>Что приносит деньги, а что забирает, непонятно.</b><span>Может, на пробоях вы зарабатываете, а на отскоках все отдаете. Но вы об этом не знаете.</span></div></div>
+        <div class="down"></div>
+        <div class="link"><div class="n">4</div><div><b>Одно и то же каждую неделю.</b><span>Рано зашли, пересидели стоп, побежали догонять, полезли отбивать. И каждый раз кажется, что это случайность.</span></div></div>
+        <div class="down"></div>
+        <div class="link final"><div class="n">5</div><div><b>Хорошие сделки заработали, плохие все съели.</b><span>И еще сверху забрали.</span></div></div>
+      </div>
+      <p>Теперь добавьте сюда новую стратегию. Что поменяется? Ошибки-то остались ваши, просто теперь вы делаете их внутри новой стратегии.</p>
+      <p>На днях мне написал парень, торгует с 2023 года. Несколько раз бросал, возвращался, результата нет. Спрашиваю про дневник. Не ведет, просто делает сделки. А разбирать их начнет, когда пополнит депозит.</p>
+      <p>То есть сначала занести новые деньги, а потом уже выяснять, куда делись старые.</p>
+      <blockquote><p>💡 Знаний у вас, скорее всего, хватает. Не хватает того, кто покажет, что вы третий раз за неделю делаете одно и то же.</p></blockquote>
+    </section>
+
+    <section id="check">
+      <div class="kicker">Сделайте на своих сделках</div>
+      <h2>📝 Проверка «10 сделок, 3 честных вопроса»</h2>
+      <p class="big">На эти три вопроса мои стажеры отвечают каждый день.</p>
+      <div class="steps">
+        <div class="step"><div class="step-body"><div class="n">1</div><div><h3>Шаг 1</h3><p>Откройте историю сделок на бирже или в терминале и возьмите последние 10. Не лучшие, а последние.</p></div></div>
+          <figure class="shot"><img src="img/trade-history.png" alt="История сделок за день в терминале" loading="lazy"><figcaption>Моя история сделок за день в терминале</figcaption></figure>
+          <figure class="shot"><img src="img/trade-history-2.png" alt="История сделок за день в терминале, продолжение" loading="lazy"><figcaption>Тот же день, продолжение: есть и минусовые сделки</figcaption></figure>
+        </div>
+        <div class="step"><div class="step-body"><div class="n">2</div><div><h3>Шаг 2</h3><p>Про каждую сделку ответьте письменно на три вопроса.</p>
+          <ol>
+            <li>❓ <strong>Какие были основания на сделку и точно ли они были?</strong> На какой факт опирался: уровень, объем, лента, стакан. Не на ощущение «сейчас пойдет».</li>
+            <li>❓ <strong>Где я нарушил свои правила?</strong> Стоп, объем, лишняя попытка, вход вне своего сетапа.</li>
+            <li>❓ <strong>Где я испугался или полез без причины?</strong> Вышел раньше от страха, побоялся добавить, зашел догонять, кликнул раньше, чем подумал.</li>
+          </ol>
+          <p>Ответы «рынок был сложный», «не было сетапов», «волатильность низкая» и «сработал стоп» не считаются. Это описание рынка, а не ваших решений.</p></div></div></div>
+        <div class="step"><div class="step-body"><div class="n">3</div><div><h3>Шаг 3</h3><p>Посчитайте, в скольких сделках основания действительно были.</p></div></div></div>
+      </div>
+      <p>Если меньше чем в половине, вы, скорее всего, не знаете, что на самом деле происходит в вашей торговле. С этого и стоит начать.</p>
+      <p>А если во втором или третьем вопросе какой-то ответ повторяется, например «вышел раньше от страха» или «зашел догонять», это ваша первая повторяющаяся ошибка. Та самая, которая забирает деньги каждую неделю.</p>
+    </section>
+
+    <section id="fix">
+      <div class="kicker">Дальше</div>
+      <h2>📓 Что делать с тем, что нашли</h2>
+      <p class="big">Обычно человек говорит себе: «Понял, больше так не буду». И завтра делает то же самое.</p>
+      <p><strong>Поэтому на каждую повторяющуюся ошибку пишете себе правило.</strong> Третий раз за неделю догонял движение, значит, правило: после двух попыток в одной монете третьей не будет. Пока вывод не стал правилом, ошибка вернется.</p>
+      <p>Сам порядок простой. По нему работали и я, и мои ребята.</p>
+      <div class="steps">
+        <div class="step"><div class="step-body"><div class="n">1</div><div><h3>До сделки</h3><p>Основание для входа и где выходите, если пойдет не так. Не можете это записать, не входите.</p></div></div></div>
+        <div class="step"><div class="step-body"><div class="n">2</div><div><h3>Риск до входа</h3><p>Своим ученикам я даю от 0,5 до 1% депозита на сделку. Почему так мало? Пять стопов подряд бывают у всех. При риске 1% это минус около 5%: неприятно, но жить можно. При риске 10% от депозита останется меньше 60%, и чтобы просто вернуться обратно, нужно заработать почти 70%.</p></div></div></div>
+        <div class="step"><div class="step-body"><div class="n">3</div><div><h3>Одна сделка, запись, пауза</h3><p>Закрыли сделку, записали, остановились, и только потом следующая. Своим ребятам я на разборах постоянно говорю: стой, не беги на следующую сделку. Внутри дня вы реагируете, а думаете в конце дня.</p></div></div></div>
+        <div class="step"><div class="step-body"><div class="n">4</div><div><h3>Запись в дневник сразу и видео экрана</h3><p>Записывать по горячим следам, а не вечером по памяти. Видео нужно, чтобы вечером проверить себя.</p></div></div></div>
+        <div class="step"><div class="step-body"><div class="n">5</div><div><h3>Разбор вечером</h3><p>Какие ошибки повторились, что завтра делаете иначе. Плюсовые сделки тоже: если плюс получился с нарушенным риском, вам просто повезло, и это тоже ошибка.</p></div></div></div>
+        <div class="step"><div class="step-body"><div class="n">6</div><div><h3>Если неделя красная</h3><p>Не заставлять себя торговать дальше. Остановиться, отдохнуть, а вернувшись, первым делом разобрать, что пошло не так. Потом несколько дней торговать минимальным объемом: в эти дни вы собираете статистику, а не деньги.</p></div></div></div>
+      </div>
+
+      <h3>Как записывать, чтобы это помогало</h3>
+      <p><strong>Цифры вместо воды.</strong> «Крупная плотность», «большой объем», «хорошо отскочило» вечером ничего не скажут: большой по сравнению с чем? Нужны цифры и контекст: какой объем стоял, как к нему подошла цена, что вы собирались делать.</p>
+      <p><strong>«Закрылся по стопу» это не причина.</strong> Стоп это страховка на случай, если вы не успели выйти сами. Причина в том, почему так получилось: отошли от монитора, отвлеклись, испугались, не дотерпели, передержали.</p>
+
+      <figure class="shot"><img src="img/diary-good-day.png" alt="Дневник сделок: хороший день, записи с ценами, объемами в стакане и причиной выхода" loading="lazy"><figcaption>Мой дневник, хороший день: в каждой записи цены, объемы в стакане и причина выхода</figcaption></figure>
+      <div class="gallery">
+        <figure class="shot"><img src="img/diary-overtrading-1.png" alt="Дневник сделок: день с переторговкой, начало" loading="lazy"><figcaption>День с переторговкой: записи становятся короче</figcaption></figure>
+        <figure class="shot"><img src="img/diary-overtrading-2.png" alt="Дневник сделок: день с переторговкой, продолжение" loading="lazy"><figcaption>Тот же день: «Лои на 5м», «Торговал картинку на графике», «Уперся в идею»</figcaption></figure>
+      </div>
+      <p>Этот дневник еще с фондового рынка, но записывать сделки нужно одинаково на любом рынке.</p>
+
+      <p>Сам я шел к этому долго. Впервые услышал про дневник от практикующего трейдера в 2015 году. Первые записи начал в 2017–2018-м: то вел, то бросал. Регулярно вести начал только в 2020 году, когда попал в дилинговый зал, и именно с этого момента торговля стала системной. Пять лет между «знаю» и «делаю». Вы можете этот срок сократить.</p>
+
+      <h3>Шаблон разбора дня</h3>
+      <p>В конце каждого торгового дня отвечайте себе письменно:</p>
+      <ol>
+        <li>Итог дня: результат в долларах и процентах, сколько сделок, сколько из них в плюс.</li>
+        <li>Торговал только по своим правилам? Если нет, где нарушил и почему.</li>
+        <li>Лучшая сделка дня: почему вход был правильным.</li>
+        <li>Худшая сделка дня: что сделал не так, это нарушение правил или эмоция.</li>
+        <li>Главная потеря дня: сегодня я потерял или недозаработал из-за…</li>
+        <li>Завтра я обязан: одно конкретное действие, которое исправляет пункт 5.</li>
+      </ol>
+      <p>Без пунктов 5 и 6 это не разбор, а пересказ дня.</p>
+      <div class="callout"><div class="cap">📎 Самое сложное</div><p>Сам порядок простой. Сложно делать его каждый день, месяцами, и честно смотреть на свои минусы. В группе я занимаюсь именно этим: разбираю дневники и сделки каждого и торгую рядом в терминале.</p></div>
+    </section>
+
+    <section id="alone">
+      <div class="kicker">Один на один с рынком</div>
+      <h2>👥 Почему одному тяжело</h2>
+      <p class="big">Звучит просто: записывай и разбирай. Но одному это дается тяжело.</p>
+      <ul>
+        <li>Свои ошибки со стороны почти не видно, себе всегда найдешь объяснение.</li>
+        <li>Разбирать свои минусы неприятно, и когда никто не спрашивает, это легко отложить.</li>
+        <li>После серии минусов хочется не разбирать, а закрыть терминал и ни с кем не разговаривать.</li>
+      </ul>
+      <p>Теорию сегодня объяснит любая нейросеть, бесплатно и в любое время. А посмотреть на ваши сделки и сказать, где именно вы себя обманываете, она пока не может.</p>
+
+      <h3>Мой подход: как в боксе</h3>
+      <p>Я больше 10 лет тренировал боксеров, и в трейдинге все устроено так же.</p>
+      <p>Можно скачать все бои Майка Тайсона, пересмотреть все его тренировки и прочитать все книги по боксу. Вторым Тайсоном после этого не станешь.</p>
+      <p>Пока один человек полгода читает книги, другой ходит в зал. Встает в пары, пропускает удары, отрабатывает защиту, а тренер после каждого раунда говорит ему, что не так. Когда эти двое встретятся в ринге, исход понятен заранее.</p>
+      <blockquote><p>Знания по трейдингу сегодня не секрет. Результат дает практика с разбором: каждый день и рядом с тем, кто видит ваши ошибки со стороны.</p></blockquote>
+    </section>
+
+    <section id="stories">
+      <div class="kicker">Из практики</div>
+      <h2>📂 Как это выглядит на практике</h2>
+      <div class="story"><h3>Разбор на брифинге</h3>
+        <p>Недавно на брифинге команды стажер вывел на экран свой торговый день: 9 сделок, в плюс закрыты 2, итог небольшой минус.</p>
+        <p>Ситуации он выбирает хорошо, входит точно. А сопровождение страдает. Он решил для себя, что из каждой сделки нужно вытянуть 2,5%, а рынок сейчас дает полтора. До такой цели доходит намного меньше сделок, остальные возвращаются в безубыток или в минус. И на одном входе он сам признал, что нажал кнопку раньше, чем успел подумать.</p>
+        <p>Ни одну из этих ошибок он не видел, пока мы не прошли день сделка за сделкой.</p>
+        <p>Дальше я дал ему выбор: либо он остается скальпером и закрывает тот плюс, который дает рынок, либо торгует большие движения, но с широким стопом и маленьким объемом. Плюс три дня на минимальном объеме, чтобы собрать статистику.</p>
+      </div>
+      <div class="story"><h3>Студент со стажировки</h3>
+        <p>Студент 4-го курса прошел отбор на стажировку и получил тестовый депозит $100. Первые три месяца, как у большинства, около нуля и небольшой минус.</p>
+        <p>Работал по этому порядку: план, риск, дневник, разбор. За январь и февраль у него было 44 торговых дня и 417 сделок. Ни одного пропущенного разбора.</p>
+        <p>В марте плюс 1%, в апреле плюс 18,4%. Ровной линии не было: в мае минус, потом месяц паузы. Но он вернулся сам и продолжил уже на своих деньгах.</p>
+      </div>
+      <blockquote><p>💡 От старта до первого сильного месяца у него прошло около полугода. По моему опыту, это честный срок, и так получается не у всех: многие бросают раньше.</p></blockquote>
+    </section>
+
+    <section id="next">
+      <div class="cta">
+        <h2>🤝 Если хотите разбираться не в одиночку</h2>
+        <p>Я набираю ребят к себе в команду: до 10 человек, 2 месяца.</p>
+        <p>Это для тех, кто работает и может уделять торговле 2–4 часа в день. Бесплатные команды есть, и там есть хорошие ребята. Но там часто нужно сидеть по шесть часов в день, и если ты пропал, тебя никто не ищет. У меня 8–10 человек, и я вижу каждого.</p>
+        <p>Как это устроено. Сначала разбираем логику и механику рынка. Потом торгуем вместе: я открываю терминал и торгую рядом с вами, на брифингах и в рабочем чате разбираем ситуации на рынке. Каждый ведет дневник и записывает сделки, а я разбираю их при всей группе.</p>
+        <p>Честно о результате. Рынок сейчас тяжелый, и за два месяца по вечерам вы не начнете жить с трейдинга. Но вы поймете, на чем именно теряете, и у вас будет своя система, а не десять чужих.</p>
+        <p>Если интересно, заполните короткую анкету. После нее вы получите условия первого набора и спокойно решите, подходит вам это или нет.</p>
+        <a class="button" href="#">👉 Заполнить анкету</a>
+        <p class="note">И честно: если это ваши последние деньги или деньги в долг, пожалуйста, не пишите. На таких деньгах трейдингу не учатся.</p>
+      </div>
+
+      <div class="alt-step">
+        <div class="cap">Если хотите идти сами</div>
+        <p>Если хотите идти сами, это тоже путь, просто он дольше. Ведите дневник и разбор каждый день по шаблону выше. Через 3 месяца принесите положительную статистику, и поговорим о входе в команду: для тех, кто пришел с результатом, вход бесплатный.</p>
+        <p>Чтобы не потеряться, подпишитесь на мой Telegram-канал. Там реальная торговля, разборы сделок и ситуаций, риски и дисциплина.</p>
+        <p><a class="button2" href="https://t.me/trader_deniskalsin" target="_blank" rel="noopener">👉 Telegram-канал</a></p>
+      </div>
+    </section>
+  </article>
+
+  <footer>© 2026 Денис Кальсин | Трейдинг</footer>
+</main>
+
+<div class="lightbox" id="lightbox"><img alt=""></div>
+
+<script>
+  const root=document.documentElement,themeBtn=document.getElementById('themeBtn');
+  try{const saved=localStorage.getItem('lm-theme');if(saved){root.dataset.theme=saved}}catch(e){}
+  const icon=()=>themeBtn.textContent=root.dataset.theme==='dark'?'☀':'☾';icon();
+  themeBtn.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';icon();try{localStorage.setItem('lm-theme',root.dataset.theme)}catch(e){}});
+  const bar=document.getElementById('progress');
+  addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+'%'},{passive:true});
+  const lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');
+  document.querySelectorAll('figure.shot img').forEach(i=>i.addEventListener('click',()=>{lbImg.src=i.src;lb.classList.add('open')}));
+  lb.addEventListener('click',()=>lb.classList.remove('open'));
+</script>
+</body>
+</html>
